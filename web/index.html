@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RingBack Ops — Stop Losing $850+ Jobs to Voicemail</title>
+  <meta name="description" content="60-second missed-call text-back and old-quote revival for HVAC, plumbing, and roofing companies." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>RingBack Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#scanner">Free Leak Scan</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pilot-offer">14-Day Pilot</a>
+        <a href="crm.html">Operator CRM</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="scanner">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">For HVAC, Plumbing &amp; Roofing Owners</span>
+        <h1>How Many $850 Jobs Went to Voicemail While You Were on a Job Site This Week?</h1>
+        <p class="lead">
+          When a homeowner calls and gets voicemail, 4 out of 5 won't leave a message. They just tap the next company on Google. We text them back for you in under 60 seconds and book the estimate.
+        </p>
+        <ul class="hero-bullets">
+          <li><strong>Under-60-second SMS reply</strong> on every missed call, day or night</li>
+          <li><strong>Old-quote revival</strong> to pull fast cash out of leads you already paid for</li>
+          <li><strong>Zero ad spend added</strong> — catch the calls already hitting your phone</li>
+          <li><strong>14-day pilot guarantee:</strong> 3 booked estimates or you pay $0</li>
+        </ul>
+      </div>
+
+      <div class="scanner-card">
+        <h2>Free 60-Second Revenue Leak Scan</h2>
+        <p class="sub">See how much money slips to voicemail each month — plus check your website's lead traps.</p>
+
+        <form id="auditForm">
+          <div class="form-row">
+            <label for="bizName">Company Name</label>
+            <input id="bizName" name="business_name" type="text" placeholder="e.g. Summit Air &amp; Heat" required />
+          </div>
+
+          <div class="form-grid-2 form-row">
+            <div>
+              <label for="trade">Trade</label>
+              <select id="trade" name="trade">
+                <option value="HVAC">HVAC</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Roofing">Roofing</option>
+                <option value="Electrical">Electrical</option>
+              </select>
+            </div>
+            <div>
+              <label for="websiteUrl">Website URL (optional)</label>
+              <input id="websiteUrl" name="website_url" type="text" placeholder="https://yourcompany.com" />
+            </div>
+          </div>
+
+          <div class="form-grid-2 form-row">
+            <div>
+              <label for="missedCalls">Missed Calls / Week</label>
+              <input id="missedCalls" name="missed_calls_per_week" type="number" min="1" max="200" value="6" required />
+            </div>
+            <div>
+              <label for="avgJob">Avg Job Value ($)</label>
+              <input id="avgJob" name="avg_job_value" type="number" min="100" max="50000" step="50" value="850" required />
+            </div>
+          </div>
+
+          <button id="scanBtn" class="btn btn-primary" type="submit">Scan My Business Free</button>
+        </form>
+
+        <div id="auditError" class="notice-err hidden"></div>
+
+        <div id="auditResults" class="results-box hidden" aria-live="polite">
+          <span id="scanModeBadge" class="mode-badge">Instant Calculation</span>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <div class="k">Monthly Leak</div>
+              <div id="resMonthly" class="v bad">$0</div>
+            </div>
+            <div class="metric-pill">
+              <div class="k">Yearly Leak</div>
+              <div id="resYearly" class="v">$0</div>
+            </div>
+            <div class="metric-pill">
+              <div class="k">Catch Score</div>
+              <div id="resScore" class="v">0/100</div>
+            </div>
+          </div>
+
+          <strong style="font-size:14px;">Top Leaks Found:</strong>
+          <ul id="resLeaks" class="leaks-list"></ul>
+
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;" />
+
+          <strong style="font-size:14px;">Want Your Custom 1-Page Fix Plan + 5-Min Demo?</strong>
+          <form id="leadForm" style="margin-top:8px;">
+            <div class="form-grid-2 form-row">
+              <div>
+                <label for="ownerName">Your First Name</label>
+                <input id="ownerName" type="text" placeholder="Mike" required />
+              </div>
+              <div>
+                <label for="ownerEmail">Best Email</label>
+                <input id="ownerEmail" type="email" placeholder="mike@company.com" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="ownerPhone">Mobile Phone (optional)</label>
+              <input id="ownerPhone" type="tel" placeholder="(555) 234-5678" />
+            </div>
+            <button id="leadBtn" class="btn btn-primary" type="submit">Send My Custom Fix Plan</button>
+          </form>
+          <div id="leadStatus" class="hidden"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container letter">
+        <h2>Hey — Let's Be Honest About Missed Calls.</h2>
+        <p>
+          You paid good money to make the phone ring. Maybe it was Google Local Services, yard signs, truck wraps, or referrals.
+        </p>
+        <p>
+          Then it's 2:15 PM on a Tuesday. You're up on a roof, in an attic, or talking with a homeowner. Your phone buzzes in your pocket. You can't grab it.
+        </p>
+        <p>
+          You tell yourself, <em>"I'll call them back in 20 minutes."</em>
+        </p>
+        <p>
+          By the time you climb down and dial back, they don't answer. Why? Because they already booked the next shop on Google who picked up or texted back first.
+        </p>
+
+        <h3 id="how-it-works">You Don't Need More Ads. You Need a Net Under the Phone.</h3>
+        <p>
+          That's all <strong>RingBack Ops</strong> builds. No complicated dashboards for your crew to learn. No bloated 20-page website rebuild. Just three simple pieces plugged in over 48 hours:
+        </p>
+        <ul class="benefit-list">
+          <li><strong>Catch callers before they tap the next listing:</strong> Every time a call goes unanswered, our system texts them in under 60 seconds: <em>"Sorry we missed your call at [Company] — how can we help with your [trade] issue today?"</em></li>
+          <li><strong>Wake up dead estimates sitting in your inbox:</strong> We send a friendly 2-line check-in to your unclosed quotes from the last 90 days so jobs you already quoted finally book.</li>
+          <li><strong>Protect your evenings and Saturdays:</strong> After-hours web forms and weekend calls get instant replies and book right onto your next open estimate window.</li>
+          <li><strong>Turn finished jobs into 5-star Google reviews:</strong> One tap after a job wraps sends a clean review link — building trust that drops your cost per call every month.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pilot-offer">
+      <div class="container letter">
+        <h2>Simple, Plain Pricing (Starts Risk-Free)</h2>
+        <p>One average HVAC, plumbing, or roof repair pays for our service. Still, you shouldn't take my word for it.</p>
+
+        <div class="offer-grid">
+          <div class="plan-card featured">
+            <span class="mode-badge live">Start Here</span>
+            <h3>14-Day Rescue Pilot</h3>
+            <div class="plan-price">$0 Upfront</div>
+            <p>We set up your missed-call text-back and run an old-quote revival test for 14 days.</p>
+            <p><strong>If we don't book at least 3 qualified estimates, you pay $0.</strong></p>
+          </div>
+
+          <div class="plan-card">
+            <span class="mode-badge">Core Retainer</span>
+            <h3>Speed-to-Lead Engine</h3>
+            <div class="plan-price">$797 / mo</div>
+            <p>24/7 missed-call SMS back, web-lead instant follow-up, and 14-day estimate chase.</p>
+            <p>Month-to-month. Cancel anytime with 7 days notice.</p>
+          </div>
+
+          <div class="plan-card">
+            <span class="mode-badge">Full Suite</span>
+            <h3>Full Schedule + Reviews</h3>
+            <div class="plan-price">$1,497 / mo</div>
+            <p>Everything in Core plus automated 5-star Google review requests and seasonal tune-up blasts.</p>
+          </div>
+        </div>
+
+        <div class="guarantee-box">
+          <h3 style="margin-top:0;">The Elephant in the Room: "What's In It For Us?"</h3>
+          <p style="margin-bottom:0;">
+            Fair question. Why offer a 14-day pilot with zero upfront fee? Because once you see missed callers booking estimates by text while you're on a job site, you won't want to shut it off. We bet on the system working in week one so you stay month after month on your own free will — no contracts needed.
+          </p>
+        </div>
+
+        <h3>What Happens If You Wait Another Month?</h3>
+        <p>
+          If you miss just 5 calls a week and only 1 or 2 of those were real $850 jobs, that's <strong>$3,400 to $6,800 walking straight to your competitor down the street</strong> every single month. Fixing that leak doesn't require working longer hours — just catching the calls already coming in.
+        </p>
+
+        <p style="margin-top:24px;">
+          <a class="btn btn-secondary" href="#scanner">Run Your 60-Second Leak Scan Above</a>
+        </p>
+
+        <p style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;">
+          <strong>P.S.</strong> Even if you never hire us, run the free scan at the top of this page. It takes 60 seconds and shows you the exact leaks on your website so you can hand the list to your web guy today.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>RingBack Ops</strong> &bull; Missed-Call &amp; Speed-to-Lead Systems for Local Trades</div>
+      <div><a href="crm.html" style="color:#cbd5e1;">Operator CRM &amp; Proposal Desk</a></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

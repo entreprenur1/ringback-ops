@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operator CRM &amp; Outbound Desk | RingBack Ops</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>RingBack Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Public Site</a>
+        <a class="active" href="crm.html">Operator CRM</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container crm-wrap">
+    <div class="crm-header">
+      <div>
+        <h1 style="margin:0 0 4px;">Operator CRM &amp; Outbound Desk</h1>
+        <span id="storageModeBadge" class="mode-badge">Checking backend...</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">Refresh</button>
+        <a id="exportCsvLink" class="btn btn-secondary btn-sm" href="/api/crm/export.csv">Export CSV</a>
+      </div>
+    </div>
+
+    <div class="crm-grid">
+      <section class="panel">
+        <h2 style="margin-top:0;font-size:19px;">Add Prospect + Run Audit</h2>
+        <form id="prospectForm">
+          <div class="form-row">
+            <label for="pBiz">Company Name *</label>
+            <input id="pBiz" type="text" placeholder="Lone Star HVAC" required />
+          </div>
+          <div class="form-grid-2 form-row">
+            <div>
+              <label for="pOwner">Owner Name</label>
+              <input id="pOwner" type="text" placeholder="Dan Miller" />
+            </div>
+            <div>
+              <label for="pTrade">Trade</label>
+              <select id="pTrade">
+                <option value="HVAC">HVAC</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Roofing">Roofing</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2 form-row">
+            <div>
+              <label for="pCity">City</label>
+              <input id="pCity" type="text" placeholder="Phoenix, AZ" />
+            </div>
+            <div>
+              <label for="pLeak">Est. Leak ($/mo)</label>
+              <input id="pLeak" type="number" value="4250" min="0" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="pSite">Website URL</label>
+            <input id="pSite" type="text" placeholder="https://examplehvac.com" />
+          </div>
+          <div class="form-grid-2 form-row">
+            <div>
+              <label for="pEmail">Email</label>
+              <input id="pEmail" type="email" placeholder="dan@example.com" />
+            </div>
+            <div>
+              <label for="pPhone">Phone</label>
+              <input id="pPhone" type="tel" placeholder="(602) 555-0199" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="pNote">Audit Hook (1 short finding)</label>
+            <input id="pNote" type="text" placeholder="no tap-to-call button or instant quote chat on mobile" />
+          </div>
+          <button class="btn btn-primary" type="submit">Save to CRM</button>
+        </form>
+        <div id="crmFormStatus" class="hidden"></div>
+
+        <div id="emailModal" class="modal-box hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>4-Line Cold Email Draft</strong>
+            <button id="copyEmailBtn" class="btn btn-outline btn-sm" type="button">Copy</button>
+          </div>
+          <div id="emailSubject" style="margin-top:8px;font-size:13px;color:#fdba74;"></div>
+          <pre id="emailBody"></pre>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 style="margin-top:0;font-size:19px;">Pipeline (<span id="prospectCount">0</span>)</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Business</th>
+                <th>Contact</th>
+                <th>Est. Leak</th>
+                <th>Stage</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="prospectRows">
+              <tr><td colspan="5">Loading prospects...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="crm.js"></script>
+</body>
+</html>

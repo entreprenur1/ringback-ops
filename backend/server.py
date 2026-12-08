@@ -28,6 +28,7 @@ from backend.db import (
     save_lead,
     upsert_prospect,
 )
+from backend.lead_hunter import hunt_leads
 from backend.proposal_gen import PROPOSALS_DIR, generate_cold_email, save_proposal_file
 
 WEB_DIR = ROOT_DIR / "web"
@@ -213,6 +214,21 @@ class RingBackHandler(BaseHTTPRequestHandler):
             if pid:
                 upsert_prospect({"id": int(pid), "proposal_file": proposal_url}, self.db_path)
             self._send_json(HTTPStatus.OK, {"ok": True, "proposal_url": proposal_url})
+            return
+
+        if path == "/api/hunt":
+            trade = str(payload.get("trade", "HVAC")).strip() or "HVAC"
+            city = str(payload.get("city", "Phoenix, AZ")).strip() or "Phoenix, AZ"
+            max_leads = max(1, min(25, int(payload.get("max_leads", 10))))
+            hunt_res = hunt_leads(
+                trade=trade,
+                city=city,
+                max_leads=max_leads,
+                save_to_crm=True,
+                db_path=self.db_path,
+                proposals_dir=self.proposals_dir,
+            )
+            self._send_json(HTTPStatus.OK, {"ok": True, "hunt": hunt_res})
             return
 
         self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "Unknown endpoint."})

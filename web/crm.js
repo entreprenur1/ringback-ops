@@ -1,6 +1,9 @@
 (() => {
   const STAGES = ["new", "inbound_lead", "emailed", "replied", "demo_sent", "pilot", "won", "lost"];
   const prospectForm = document.getElementById("prospectForm");
+  const huntForm = document.getElementById("huntForm");
+  const huntBtn = document.getElementById("huntBtn");
+  const huntStatus = document.getElementById("huntStatus");
   const prospectRows = document.getElementById("prospectRows");
   const prospectCount = document.getElementById("prospectCount");
   const storageModeBadge = document.getElementById("storageModeBadge");
@@ -67,7 +70,7 @@
   function renderTable() {
     prospectCount.textContent = String(currentProspects.length);
     if (!currentProspects.length) {
-      prospectRows.innerHTML = '<tr><td colspan="5">No prospects yet. Add one on the left or run the Leak Scanner.</td></tr>';
+      prospectRows.innerHTML = '<tr><td colspan="5">No prospects yet. Use the Multi-Source Lead Hunter above or add one manually.</td></tr>';
       return;
     }
 
@@ -79,33 +82,77 @@
       ).join("");
 
       const proposalLink = p.proposal_file
-        ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(p.proposal_file)}" target="_blank" rel="noopener">View Plan</a>`
+        ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(p.proposal_file)}" target="_blank" rel="noopener">Plan</a>`
+        : "";
+      const siteLink = p.website_url
+        ? `<a href="${escapeHtml(p.website_url)}" target="_blank" rel="noopener" style="font-size:12px;">Website</a>`
         : "";
 
       tr.innerHTML = `
         <td>
           <strong>${escapeHtml(p.business_name)}</strong><br />
-          <span style="font-size:12px;color:#64748b;">${escapeHtml(p.trade)} ${p.city ? "&bull; " + escapeHtml(p.city) : ""}</span>
+          <span style="font-size:12px;color:#64748b;">${escapeHtml(p.trade)} ${p.city ? "&bull; " + escapeHtml(p.city) : ""} ${siteLink ? "&bull; " + siteLink : ""}</span>
         </td>
         <td>
           ${escapeHtml(p.owner_name || "Owner")}<br />
-          <span style="font-size:12px;color:#64748b;">${escapeHtml(p.email || p.phone || "-")}</span>
+          <span style="font-size:12px;color:#64748b;">${escapeHtml(p.phone || "-")}</span><br />
+          <span style="font-size:12px;color:#64748b;">${escapeHtml(p.email || "")}</span>
         </td>
-        <td><strong>${formatMoney(p.monthly_leak)}/mo</strong></td>
+        <td><strong>${formatMoney(p.monthly_leak)}/mo</strong><br /><span style="font-size:12px;color:#64748b;">Score: ${p.score || 0}/100</span></td>
         <td>
           <select class="stage-select" data-id="${p.id}" aria-label="Stage for ${escapeHtml(p.business_name)}">
             ${stageOptions}
           </select>
         </td>
-        <td style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm gen-email-btn" data-id="${p.id}" type="button">Email</button>
-          <button class="btn btn-secondary btn-sm gen-prop-btn" data-id="${p.id}" type="button">Proposal</button>
-          ${proposalLink}
+        <td>
+          <div class="action-wrap">
+            <button class="btn btn-outline btn-sm gen-email-btn" data-id="${p.id}" type="button">Email</button>
+            <button class="btn btn-secondary btn-sm gen-prop-btn" data-id="${p.id}" type="button">Proposal</button>
+            ${proposalLink}
+          </div>
         </td>
       `;
       prospectRows.appendChild(tr);
     });
   }
+
+  huntForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    huntStatus.classList.add("hidden");
+    if (!backendOnline) {
+      huntStatus.className = "notice-err";
+      huntStatus.textContent = "Multi-Source Lead Hunter requires running `python backend/server.py` locally.";
+      huntStatus.classList.remove("hidden");
+      return;
+    }
+    huntBtn.disabled = true;
+    huntBtn.textContent = "Hunting...";
+    try {
+      const resp = await fetch("/api/hunt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          trade: document.getElementById("huntTrade").value,
+          city: document.getElementById("huntCity").value.trim(),
+          max_leads: Number(document.getElementById("huntLimit").value || 8),
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) throw new Error(data.error || "Hunt failed");
+      const h = data.hunt;
+      huntStatus.className = "notice-ok";
+      huntStatus.textContent = `Found & enriched ${h.unique_enriched} verified ${h.trade} leads in ${h.city} in ${h.elapsed_sec}s!`;
+      huntStatus.classList.remove("hidden");
+      await loadProspects();
+    } catch (err) {
+      huntStatus.className = "notice-err";
+      huntStatus.textContent = err.message || "Hunt error";
+      huntStatus.classList.remove("hidden");
+    } finally {
+      huntBtn.disabled = false;
+      huntBtn.textContent = "Find Leads Now";
+    }
+  });
 
   prospectForm.addEventListener("submit", async (e) => {
     e.preventDefault();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operator CRM &amp; Outbound Desk | RingBack Ops</title>
+  <title>Operator CRM &amp; Multi-Source Lead Hunter | RingBack Ops</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,8 +14,8 @@
         <span>RingBack Ops</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Public Site</a>
-        <a class="active" href="crm.html">Operator CRM</a>
+        <a href="index.html">Public Funnel</a>
+        <a class="active" href="crm.html">Operator CRM &amp; Hunter</a>
       </nav>
     </div>
   </header>
@@ -23,7 +23,7 @@
   <main class="container crm-wrap">
     <div class="crm-header">
       <div>
-        <h1 style="margin:0 0 4px;">Operator CRM &amp; Outbound Desk</h1>
+        <h1 style="margin:0 0 4px;">Operator CRM &amp; Multi-Source Lead Hunter</h1>
         <span id="storageModeBadge" class="mode-badge">Checking backend...</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -32,9 +32,39 @@
       </div>
     </div>
 
+    <section class="hunt-bar">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <strong>Multi-Source Lead Hunter (Google Maps + DuckDuckGo + Bing + OSM Photon + Live Site Enricher)</strong>
+        <span style="font-size:12px;color:#cbd5e1;">Runs locally with <code>python backend/server.py</code></span>
+      </div>
+      <form id="huntForm" class="hunt-grid">
+        <div>
+          <label for="huntTrade">Trade</label>
+          <select id="huntTrade">
+            <option value="HVAC">HVAC</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Roofing">Roofing</option>
+            <option value="Electrical">Electrical</option>
+          </select>
+        </div>
+        <div>
+          <label for="huntCity">Target City &amp; State</label>
+          <input id="huntCity" type="text" value="Phoenix, AZ" required />
+        </div>
+        <div>
+          <label for="huntLimit">Max Leads</label>
+          <input id="huntLimit" type="number" min="1" max="20" value="8" />
+        </div>
+        <div>
+          <button id="huntBtn" class="btn btn-primary" type="submit">Find Leads Now</button>
+        </div>
+      </form>
+      <div id="huntStatus" class="hidden"></div>
+    </section>
+
     <div class="crm-grid">
       <section class="panel">
-        <h2 style="margin-top:0;font-size:19px;">Add Prospect + Run Audit</h2>
+        <h2 style="margin-top:0;font-size:19px;">Add Prospect Manually</h2>
         <form id="prospectForm">
           <div class="form-row">
             <label for="pBiz">Company Name *</label>

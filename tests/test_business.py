@@ -17,6 +17,12 @@ if str(ROOT_DIR) not in sys.path:
 
 from backend.auditor import analyze_html, compute_revenue_leak, run_audit
 from backend.db import get_prospect, init_db, list_prospects, save_audit, save_lead, upsert_prospect
+from backend.lead_hunter import (
+    _extract_valid_emails,
+    _is_direct_business_url,
+    _is_relevant_contractor_site,
+    enrich_lead_360,
+)
 from backend.proposal_gen import generate_cold_email, render_proposal_html
 from backend.server import create_server
 
@@ -84,6 +90,40 @@ class RingBackOpsTests(unittest.TestCase):
         html = render_proposal_html({"business_name": "<script>alert(1)</script>HVAC"})
         self.assertNotIn("<script>alert(1)</script>", html)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;HVAC", html)
+
+    def test_lead_hunter_filters_and_enrichment(self) -> None:
+        self.assertFalse(_is_direct_business_url("https://www.yelp.com/biz/test"))
+        self.assertTrue(_is_direct_business_url("https://summitairaz.com/"))
+
+        emails = _extract_valid_emails("src=react@18.3.1 contact info@summitairaz.com")
+        self.assertEqual(emails, ["info@summitairaz.com"])
+
+        self.assertTrue(_is_relevant_contractor_site("Phoenix AC Repair & Heating (602) 555-1234", "HVAC", "Phoenix, AZ", ["602-555-1234"]))
+        self.assertFalse(_is_relevant_contractor_site("Florida Beach Vacation Guide", "Plumbing", "Dallas, TX", []))
+
+        target_srv = HTTPServer(("127.0.0.1", 0), _MockTargetHandler)
+        t_port = target_srv.server_address[1]
+        t_thread = threading.Thread(target=target_srv.serve_forever, daemon=True)
+        t_thread.start()
+        try:
+            enriched = enrich_lead_360(
+                {
+                    "business_name": "Ace HVAC",
+                    "website_url": f"http://127.0.0.1:{t_port}",
+                    "trade": "HVAC",
+                    "city": "Phoenix, AZ",
+                    "phone": "(602) 234-5678",
+                    "source": "Test",
+                    "trusted_listing": True,
+                }
+            )
+            self.assertIsNotNone(enriched)
+            assert enriched is not None
+            self.assertEqual(enriched["scrape_status"], "SUCCESS")
+            self.assertGreaterEqual(enriched["ratchet_completeness"], 50.0)
+        finally:
+            target_srv.shutdown()
+            target_srv.server_close()
 
     def test_db_and_live_http_api_flow(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

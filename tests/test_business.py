@@ -34,10 +34,12 @@ class _MockTargetHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         html = (
             "<html><head><title>Ace HVAC</title>"
+            "<meta name='description' content='24/7 Phoenix AC Repair'>"
             "<meta name='viewport' content='width=device-width, initial-scale=1'></head>"
             "<body><a href='tel:+15551234567'>Call</a>"
+            "<h2>AC Repair</h2>"
             "<form><input type='text' name='phone'></form>"
-            "<p>5-star licensed and insured HVAC team. Schedule service online!</p>"
+            "<p>5-star licensed and insured HVAC team. Schedule service online! Email info@acehvac.com</p>"
             "</body></html>"
         ).encode("utf-8")
         self.send_response(200)
